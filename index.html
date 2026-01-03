@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>IP Logger</title>
+</head>
+<body>
+  <p>Đang xử lý...</p>
+
+<script>
+(async () => {
+  // Lấy IP
+  const ipRes = await fetch("https://api64.ipify.org?format=json");
+  const ipData = await ipRes.json();
+
+  // URL Google Form (thay bằng của bạn)
+  const formURL = "https://docs.google.com/forms/d/e/1FAIpQLSdyQ2AJSJvoRTATy88qo9HxzpJ9ld6Q_JSp6k4aG8nI2oiD3A/formResponse";
+
+  // entry ID (thay đúng entry)
+  const entryID = "entry.2004727931";
+
+  // Gửi IP
+  fetch(`${formURL}?${entryID}=${ipData.ip}`, {
+    method: "POST",
+    mode: "no-cors"
+  });
+})();
+</script>
+</body>
+</html>
